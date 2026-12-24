@@ -1,0 +1,1994 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>危険物取扱者 試験対策</title>
+
+<style>
+body {
+  font-family: sans-serif;
+  background: #f1f5f9;
+  margin: 0;
+  padding: 20px;
+  color: #333;
+}
+
+.container {
+  max-width: 650px;
+  margin: 30px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+h1 {
+  text-align: center;
+  color: #1e40af;
+}
+
+h2 {
+  text-align: center;
+}
+
+.question {
+  font-size: 20px;
+  font-weight: bold;
+  line-height: 1.7;
+  margin: 25px 0;
+}
+
+#progress {
+  text-align: center;
+  color: #64748b;
+}
+
+.answer-button {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  margin: 10px 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #f8fafc;
+  font-size: 16px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.answer-button:hover:not(:disabled) {
+  background: #dbeafe;
+}
+
+.answer-button:disabled {
+  cursor: default;
+}
+
+.main-button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 15px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.main-button:hover {
+  background: #1d4ed8;
+}
+
+.select-button {
+  background: #eff6ff;
+  color: #1e40af;
+  border: 1px solid #bfdbfe;
+}
+
+.select-button:hover {
+  background: #dbeafe;
+}
+
+.choice-button {
+  width: 100%;
+  padding: 14px;
+  margin: 7px 0;
+  border: 2px solid #cbd5e1;
+  border-radius: 10px;
+  background: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.choice-button.selected {
+  background: #dbeafe;
+  border-color: #2563eb;
+  font-weight: bold;
+}
+
+#result {
+  margin-top: 20px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+#explanation {
+  margin-top: 10px;
+  line-height: 1.8;
+  background: #f8fafc;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+.hidden {
+  display: none;
+}
+
+.score-box {
+  text-align: center;
+  background: #eff6ff;
+  padding: 20px;
+  border-radius: 12px;
+  margin-top: 20px;
+}
+
+.score-number {
+  font-size: 32px;
+  font-weight: bold;
+  color: #2563eb;
+}
+
+.section-title {
+  margin-top: 25px;
+  font-weight: bold;
+}
+
+.notice {
+  text-align: center;
+  background: #fff7ed;
+  color: #9a3412;
+  padding: 15px;
+  border-radius: 10px;
+  line-height: 1.7;
+}
+
+.review-box {
+  text-align: center;
+  background: #fff7ed;
+  color: #9a3412;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 15px;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+  }
+
+  .container {
+    padding: 18px;
+    margin: 10px auto;
+  }
+
+  .question {
+    font-size: 18px;
+  }
+}
+
+/* 学習履歴の資格切り替えボタン */
+#study-history-filter {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+#study-history-filter button {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: #f0f0f0;
+  color: #333;
+  cursor: pointer;
+}
+
+/* 選択中のボタン */
+#study-history-filter button.active {
+  background-color: #007bff;
+  color: white;
+  border-color: #007bff;
+  font-weight: bold;
+}
+
+/* 全体の幅計算を統一 */
+* {
+  box-sizing: border-box;
+}
+
+/* スマートフォン表示の改善 */
+@media (max-width: 600px) {
+
+  body {
+    padding: 8px;
+  }
+
+  .container {
+    width: 100%;
+    padding: 16px;
+    margin: 8px auto;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+    line-height: 1.4;
+  }
+
+  h2 {
+    font-size: 1.2rem;
+  }
+
+  .question {
+    font-size: 18px;
+    overflow-wrap: anywhere;
+  }
+
+  /* ボタンを押しやすくする */
+  .answer-button,
+  .choice-button,
+  .main-button {
+    min-height: 48px;
+    padding: 13px 12px;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  /* 学習履歴の資格切り替え */
+  #study-history-filter {
+    gap: 6px;
+  }
+
+  #study-history-filter button {
+    min-width: 0;
+    padding: 10px 6px;
+    font-size: 14px;
+  }
+
+  /* グラフが画面からはみ出さないようにする */
+  #study-chart-container canvas {
+    max-width: 100%;
+  }
+
+}
+
+</style>
+
+<!-- グラフ描画ライブラリ Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>危険物取扱者 試験対策</h1>
+
+<!-- 開始画面 -->
+<div id="start-screen">
+
+  <h2>学習を始めよう</h2>
+
+  <p class="section-title">① 資格を選択</p>
+
+  <button class="choice-button qualification-button selected"
+    onclick="selectQualification('乙4', this)">
+    乙種第4類（乙4）
+  </button>
+
+  <button class="choice-button qualification-button"
+    onclick="selectQualification('丙種', this)">
+    丙種
+  </button>
+
+  <p class="section-title">② 分野を選択</p>
+
+  <div id="category-options"></div>
+
+  <p class="section-title">③ 出題数を選択</p>
+
+  <button class="main-button select-button"
+    onclick="startQuiz(5)">
+    5問チャレンジ
+  </button>
+
+  <button class="main-button select-button"
+    onclick="startQuiz(10)">
+    10問チャレンジ
+  </button>
+
+  <button class="main-button select-button"
+    onclick="startQuiz('all')">
+    全問チャレンジ
+  </button>
+
+  <button class="main-button"
+    onclick="startWeaknessQuiz()">
+    苦手分野集中モード
+  </button>
+
+  <div id="start-message"></div>
+
+</div>
+
+<!-- 問題画面 -->
+<div id="quiz-screen" class="hidden">
+
+  <div id="progress"></div>
+
+  <div id="question" class="question"></div>
+
+  <div id="answers"></div>
+
+  <div id="result"></div>
+
+  <div id="explanation"></div>
+
+  <button id="next-button"
+    class="main-button hidden"
+    onclick="nextQuestion()">
+    次の問題へ
+  </button>
+
+</div>
+
+<!-- 結果画面 -->
+<div id="result-screen" class="hidden">
+
+  <h2 id="result-title">テスト終了！</h2>
+
+  <div class="score-box">
+    <p>正解数</p>
+    <div id="score" class="score-number"></div>
+    <p id="percentage"></p>
+  </div>
+
+  <!-- 分野別成績表示 -->
+  <div id="category-stats"></div>
+
+  <div id="wrong-count" class="review-box"></div>
+
+  <!-- 復習対象の問題一覧 -->
+  <div id="wrong-question-list"></div>
+
+    <!-- 苦手分野集中モード専用成績 -->
+  <div id="weakness-result" class="score-box hidden">
+    <h3>苦手分野集中モードの成績</h3>
+
+    <p>集中した分野</p>
+    <div id="weakness-category"></div>
+
+    <p>今回の出題数</p>
+    <div id="weakness-total" class="score-number"></div>
+
+    <p>今回の正解数</p>
+    <div id="weakness-correct" class="score-number"></div>
+
+    <p>今回の正答率</p>
+    <div id="weakness-percentage" class="score-number"></div>
+  </div>
+
+<!-- 通常学習の履歴 -->
+<div id="study-history" class="score-box">
+  <h3>通常学習の履歴</h3>
+
+  <div id="study-history-filter">
+    <button class="active" onclick="filterStudyHistory('all')">すべて</button>
+    <button onclick="filterStudyHistory('乙4')">乙4</button>
+    <button onclick="filterStudyHistory('丙種')">丙種</button>
+  </div>
+
+  <!-- 学習成績の推移グラフ -->
+  <div id="study-chart-container">
+    <h4>正答率の推移</h4>
+    <canvas id="study-history-chart"></canvas>
+  </div>
+
+  <div id="study-history-list">
+    <p>まだ学習履歴はありません。</p>
+  </div>
+</div>
+  
+<!-- 苦手分野集中モードの学習履歴 -->
+<div id="weakness-history" class="score-box">
+
+  <h3>苦手分野集中モードの学習履歴</h3>
+
+  <div id="weakness-history-list">
+    <p>まだ学習履歴はありません。</p>
+  </div>
+
+</div>
+
+<!-- 累計学習記録 -->
+  <div class="score-box">
+  <h3>累計学習記録</h3>
+
+  <p>学習回数</p>
+  <div id="study-sessions" class="score-number">0回</div>
+
+  <p>総回答数</p>
+  <div id="total-answered" class="score-number">0問</div>
+
+  <p>総正解数</p>
+  <div id="total-correct" class="score-number">0問</div>
+
+  <p>累計正答率</p>
+  <div id="total-percentage" class="score-number">0%</div>
+</div>
+
+  <button id="review-button"
+    class="main-button hidden"
+    onclick="startWrongReview()">
+    間違えた問題を復習する
+  </button>
+
+  <button id="restart-button"
+    class="main-button"
+    onclick="restartQuiz()">
+    もう一度挑戦
+  </button>
+
+  <button class="main-button select-button"
+    onclick="goHome()">
+    最初の画面に戻る
+  </button>
+
+</div>
+
+</div>
+
+<!-- 問題データを読み込む -->
+<script src="questions.js"></script>
+
+<script>
+
+// 選択情報・出題用変数
+
+let selectedQualification = "乙4";
+let selectedCategory = "全分野";
+
+let quizQuestions = [];
+let currentQuestion = 0;
+let correctCount = 0;
+let lastQuestionCount = "all";
+
+// 復習・苦手分野集中モード用変数
+let wrongQuestions = [];
+let isReviewMode = false;
+let isWeaknessMode = false;
+let weaknessCategory = "";
+
+// 学習履歴の保存キー
+const STORAGE_KEY = "kikenbutsuStudyData";
+
+// 通常学習の履歴表示フィルター
+let studyHistoryFilter = "all";
+
+// 履歴の初期表示件数
+const HISTORY_DISPLAY_LIMIT = 10;
+
+// 履歴をすべて表示するかどうか
+let showAllStudyHistory = false;
+let showAllWeaknessHistory = false;
+
+// 学習履歴グラフのインスタンス
+let studyHistoryChart = null;
+
+// 学習履歴データ
+let studyData = {
+  sessions: 0,
+  totalAnswered: 0,
+  totalCorrect: 0,
+  wrongQuestions: [],
+  categoryStats: {},
+  weaknessSessions: [],
+  studySessions: []
+};
+
+// 保存された学習履歴を読み込む
+function loadStudyData() {
+
+  const savedData = localStorage.getItem(STORAGE_KEY);
+
+  if (savedData) {
+
+    try {
+
+      const loadedData = JSON.parse(savedData);
+
+      
+       studyData = {
+         sessions: loadedData.sessions ?? 0,
+         totalAnswered: loadedData.totalAnswered ?? 0,
+         totalCorrect: loadedData.totalCorrect ?? 0,
+         wrongQuestions: loadedData.wrongQuestions ?? [],
+         categoryStats: loadedData.categoryStats ?? {},
+         weaknessSessions: loadedData.weaknessSessions ?? [],
+         studySessions: loadedData.studySessions ?? []
+       };
+
+
+    } catch (error) {
+
+      console.error("学習履歴の読み込みに失敗しました", error);
+
+    }
+
+  }
+
+  wrongQuestions = studyData.wrongQuestions || [];
+
+}
+
+// 学習履歴を保存する
+function saveStudyData() {
+  studyData.wrongQuestions = wrongQuestions;
+
+  localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify(studyData)
+  );
+}
+
+// 学習履歴を記録する
+function recordAnswer(q, isCorrect) {
+
+  // 全体の学習記録
+  studyData.totalAnswered++;
+
+  if (isCorrect) {
+    studyData.totalCorrect++;
+  }
+
+  // 分野別の記録キーを作成
+  const key = selectedQualification + "::" + q.category;
+
+  // 分野別記録が存在しない場合は作成
+  if (!studyData.categoryStats[key]) {
+
+    studyData.categoryStats[key] = {
+      answered: 0,
+      correct: 0
+    };
+
+  }
+
+  // 分野別回答数を増やす
+  studyData.categoryStats[key].answered++;
+
+  // 正解の場合は分野別正解数も増やす
+  if (isCorrect) {
+    studyData.categoryStats[key].correct++;
+  }
+
+  // 保存
+  saveStudyData();
+
+}
+
+// 学習回数を記録する
+function recordSession() {
+  studyData.sessions++;
+  saveStudyData();
+}
+
+// 累計正答率を計算する
+function getTotalPercentage() {
+  if (studyData.totalAnswered === 0) {
+    return 0;
+  }
+
+  return Math.round(
+    (studyData.totalCorrect / studyData.totalAnswered) * 100
+  );
+}
+
+// 保存データを読み込む
+loadStudyData();
+
+// 初期画面の分野ボタンを表示
+renderCategoryButtons();
+
+
+// 資格ごとの分野一覧を取得する
+
+function getCategoriesForQualification() {
+
+  if (selectedQualification === "乙4") {
+
+    return [
+      "法令",
+      "基礎物理・化学",
+      "性質・消火"
+    ];
+
+  }
+
+  if (selectedQualification === "丙種") {
+
+    return [
+      "法令",
+      "燃焼・消火の基礎知識",
+      "性質・消火"
+    ];
+
+  }
+
+  return [];
+
+}
+
+
+// 分野選択ボタンを表示する
+
+function renderCategoryButtons() {
+
+  const container =
+    document.getElementById("category-options");
+
+  const categories = getCategoriesForQualification();
+
+  // 分野選択部分を初期化
+  container.innerHTML = "";
+
+  // 全分野ボタンを作成
+  const allButton = document.createElement("button");
+
+  allButton.className =
+    "choice-button category-button selected";
+
+  allButton.textContent = "全分野";
+
+  allButton.onclick = function() {
+    selectCategory("全分野", allButton);
+  };
+
+  container.appendChild(allButton);
+
+  // 資格に対応した分野ボタンを作成
+  categories.forEach(category => {
+
+    const button = document.createElement("button");
+
+    button.className = "choice-button category-button";
+
+    // 画面に表示する名称
+    if (category === "基礎物理・化学") {
+
+      button.textContent =
+        "基礎的な物理学及び基礎的な化学";
+
+    } else if (category === "燃焼・消火の基礎知識") {
+
+      button.textContent =
+        "燃焼及び消火に関する基礎知識";
+
+    } else if (category === "性質・消火") {
+
+      button.textContent =
+        "危険物の性質・火災予防・消火";
+
+    } else {
+
+      button.textContent = category;
+
+    }
+
+    button.onclick = function() {
+      selectCategory(category, button);
+    };
+
+    container.appendChild(button);
+
+  });
+
+}
+
+
+// 資格選択
+
+function selectQualification(qualification, button) {
+
+  selectedQualification = qualification;
+
+  const buttons = document.querySelectorAll(
+    ".qualification-button"
+  );
+
+  buttons.forEach(btn => {
+    btn.classList.remove("selected");
+  });
+
+  button.classList.add("selected");
+
+  // 資格を変更したら分野を全分野に戻す
+  selectedCategory = "全分野";
+
+  // 分野ボタンを再表示
+  renderCategoryButtons();
+
+}
+
+
+// 分野選択
+
+function selectCategory(category, button) {
+
+  selectedCategory = category;
+
+  const buttons = document.querySelectorAll(
+    ".category-button"
+  );
+
+  buttons.forEach(btn => {
+    btn.classList.remove("selected");
+  });
+
+  button.classList.add("selected");
+
+}
+
+
+// 配列をランダムに並べ替える関数
+
+function shuffleArray(array) {
+
+  const shuffled = [...array];
+
+  for (let i = shuffled.length - 1; i > 0; i--) {
+
+    const j = Math.floor(Math.random() * (i + 1));
+
+    [shuffled[i], shuffled[j]] =
+      [shuffled[j], shuffled[i]];
+
+  }
+
+  return shuffled;
+
+}
+
+
+// テスト開始
+
+function startQuiz(count) {
+
+  // モードをリセット
+  isReviewMode = false;
+  isWeaknessMode = false;
+  weaknessCategory = "";
+
+
+  // 資格で絞り込み
+  let filteredQuestions = questions.filter(q =>
+    q.qualification.includes(selectedQualification)
+  );
+
+  // 分野で絞り込み
+  if (selectedCategory !== "全分野") {
+
+    filteredQuestions = filteredQuestions.filter(q =>
+      q.category === selectedCategory
+    );
+
+  }
+
+  // 問題がない場合
+  if (filteredQuestions.length === 0) {
+
+    document.getElementById("start-message").innerHTML =
+      '<p class="notice">選択した条件の問題はまだありません。別の分野を選択してください。</p>';
+
+    return;
+
+  }
+
+  // 問題をランダムに並べ替える
+  const shuffledQuestions =
+    shuffleArray(filteredQuestions);
+
+  // 出題数を決める
+  if (count === "all") {
+
+    quizQuestions = shuffledQuestions;
+
+  } else {
+
+    quizQuestions = shuffledQuestions.slice(
+      0,
+      Math.min(count, shuffledQuestions.length)
+    );
+
+  }
+
+  lastQuestionCount = count;
+
+  currentQuestion = 0;
+  correctCount = 0;
+
+  document.getElementById("start-message").innerHTML = "";
+
+  document.getElementById("start-screen")
+    .classList.add("hidden");
+
+  document.getElementById("result-screen")
+    .classList.add("hidden");
+
+  document.getElementById("quiz-screen")
+    .classList.remove("hidden");
+
+  showQuestion();
+
+}
+
+// 苦手分野集中モードを開始する
+function startWeaknessQuiz(categoryToRetry = "") {
+
+  // 苦手分野を判定する
+   const weakestCategory =
+   categoryToRetry || getWeakestCategory();
+
+  // 苦手分野を判定できない場合
+  if (!weakestCategory) {
+    document.getElementById("start-message").innerHTML =
+      "苦手分野を判定するには、各分野で5問以上回答してください。";
+
+    return;
+  }
+
+  // 判定された苦手分野の問題だけを抽出する
+  let filteredQuestions = questions.filter(q =>
+    q.qualification.includes(selectedQualification) &&
+    q.category === weakestCategory
+  );
+
+  // 対象問題が存在しない場合
+  if (filteredQuestions.length === 0) {
+    document.getElementById("start-message").innerHTML =
+      "この分野の問題がまだ登録されていません。";
+
+    return;
+  }
+
+  // 集中モードの設定
+  isReviewMode = false;
+  isWeaknessMode = true;
+  weaknessCategory = weakestCategory;
+
+  // 問題をシャッフルする
+  quizQuestions = shuffleArray(filteredQuestions);
+
+  // 問題番号と正解数をリセット
+  currentQuestion = 0;
+  correctCount = 0;
+
+  // 全問題を出題する設定
+  lastQuestionCount = "all";
+
+  // メッセージを消去
+  document.getElementById("start-message").innerHTML = "";
+
+  // 画面を切り替える
+  document.getElementById("start-screen").classList.add("hidden");
+  document.getElementById("result-screen").classList.add("hidden");
+  document.getElementById("quiz-screen").classList.remove("hidden");
+
+  // 最初の問題を表示する
+  showQuestion();
+}
+
+// 復習開始
+
+function startWrongReview() {
+
+  if (wrongQuestions.length === 0) {
+    alert("復習する問題はありません。");
+    return;
+  }
+
+  // 復習モードにする
+  isReviewMode = true;
+  isWeaknessMode = false;
+  weaknessCategory = "";
+
+  // 間違えた回数が多い順に並べる
+  quizQuestions = [...wrongQuestions].sort((a, b) => {
+    return (b.wrongCount || 1) - (a.wrongCount || 1);
+  });
+
+  currentQuestion = 0;
+  correctCount = 0;
+
+  // 結果画面を隠す
+  document.getElementById("result-screen")
+    .classList.add("hidden");
+
+  // 問題画面を表示
+  document.getElementById("quiz-screen")
+    .classList.remove("hidden");
+
+  showQuestion();
+
+}
+
+// 問題表示
+
+function showQuestion() {
+
+  const q = quizQuestions[currentQuestion];
+
+  // 復習モードか通常モードかを表示
+  if (isReviewMode) {
+
+    document.getElementById("progress").textContent =
+      "復習モード　問題 " +
+      (currentQuestion + 1) + " / " +
+      quizQuestions.length +
+      "　（間違えた回数：" +
+      (q.wrongCount || 1) + "回）";
+
+  } else {
+
+    document.getElementById("progress").textContent =
+      selectedQualification + " / " +
+      selectedCategory + "　問題 " +
+      (currentQuestion + 1) + " / " +
+      quizQuestions.length;
+
+  }
+
+  document.getElementById("question").textContent =
+    q.question;
+
+  document.getElementById("result").textContent = "";
+
+  document.getElementById("explanation").textContent = "";
+
+  const nextButton =
+    document.getElementById("next-button");
+
+  nextButton.classList.add("hidden");
+
+  const answersArea =
+    document.getElementById("answers");
+
+  answersArea.innerHTML = "";
+
+  q.answers.forEach((answer, index) => {
+
+    const button = document.createElement("button");
+
+    button.className = "answer-button";
+
+    button.textContent =
+      (index + 1) + ". " + answer;
+
+    button.onclick = function() {
+      checkAnswer(index);
+    };
+
+    answersArea.appendChild(button);
+
+  });
+
+}
+
+
+ // 回答判定
+function checkAnswer(selected) {
+
+  const q = quizQuestions[currentQuestion];
+
+  const result = document.getElementById("result");
+  const explanation = document.getElementById("explanation");
+  const buttons = document.querySelectorAll(".answer-button");
+
+  // 回答後はボタンを押せなくする
+  buttons.forEach(button => {
+    button.disabled = true;
+  });
+
+  // 正解の場合
+  if (selected === q.correct) {
+
+    result.textContent = "正解！";
+    result.style.color = "green";
+
+    correctCount++;
+
+    // 通常学習の正解だけを学習履歴に記録
+    if (!isReviewMode && !isWeaknessMode) {
+      recordAnswer(q, true);
+    }
+
+    // 復習で正解した問題を復習リストから削除
+    if (isReviewMode) {
+
+      wrongQuestions = wrongQuestions.filter(wrongQuestion => {
+        if (q.id && wrongQuestion.id) {
+          return q.id !== wrongQuestion.id;
+        }
+
+        return q.question !== wrongQuestion.question;
+      });
+
+      saveStudyData();
+    }
+
+  } else {
+
+    // 不正解の場合
+    result.textContent = "不正解";
+    result.style.color = "red";
+
+    // 通常学習の不正解だけを学習履歴に記録
+    if (!isReviewMode && !isWeaknessMode) {
+      recordAnswer(q, false);
+    }
+
+    // 通常学習・復習モードで間違えた問題を記録
+    if (!isWeaknessMode) {
+
+      // 同じ問題が登録済みか確認
+      const alreadyRegistered = wrongQuestions.find(
+        wrongQuestion => {
+
+          if (q.id && wrongQuestion.id) {
+            return q.id === wrongQuestion.id;
+          }
+
+          return q.question === wrongQuestion.question;
+        }
+      );
+
+      // 登録済みの場合は間違えた回数を増やす
+      if (alreadyRegistered) {
+
+        alreadyRegistered.wrongCount =
+          (alreadyRegistered.wrongCount || 1) + 1;
+
+      } else {
+
+        // 未登録なら新規登録（間違えた回数1回）
+        wrongQuestions.push({
+          ...q,
+          wrongCount: 1
+        });
+
+      }
+
+      // 学習データを保存
+      saveStudyData();
+
+    }
+
+  }
+
+  // 解説を表示
+  explanation.textContent = q.explanation;
+
+  const nextButton = document.getElementById("next-button");
+
+  nextButton.classList.remove("hidden");
+
+  if (currentQuestion === quizQuestions.length - 1) {
+    nextButton.textContent = "結果を見る";
+  } else {
+    nextButton.textContent = "次の問題へ";
+  }
+
+}
+
+
+
+// 次の問題へ
+
+function nextQuestion() {
+
+  currentQuestion++;
+
+  if (currentQuestion < quizQuestions.length) {
+
+    showQuestion();
+
+  } else {
+
+    showResult();
+
+  }
+
+}
+
+// 分野別成績を表示する
+function renderCategoryStats() {
+
+  const container =
+    document.getElementById("category-stats");
+
+  // 選択資格に対応する分野を取得
+  const categories = getCategoriesForQualification();
+
+  let html = `
+    <div class="score-box">
+      <h3>${selectedQualification} 分野別成績</h3>
+
+      <table style="
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+      ">
+        <tr style="background: #dbeafe;">
+          <th style="padding: 10px;">分野</th>
+          <th style="padding: 10px;">回答数</th>
+          <th style="padding: 10px;">正解数</th>
+          <th style="padding: 10px;">正答率</th>
+        </tr>
+  `;
+
+  categories.forEach(category => {
+
+    const key = selectedQualification + "::" + category;
+
+    const stats = studyData.categoryStats[key];
+
+    const answered = stats ? stats.answered : 0;
+    const correct = stats ? stats.correct : 0;
+
+    const percentage = answered > 0
+      ? Math.round((correct / answered) * 100)
+      : 0;
+
+    let displayCategory = category;
+
+    if (category === "基礎物理・化学") {
+
+      displayCategory =
+        "基礎的な物理学及び基礎的な化学";
+
+    } else if (category === "燃焼・消火の基礎知識") {
+
+      displayCategory =
+        "燃焼及び消火に関する基礎知識";
+
+    } else if (category === "性質・消火") {
+
+      displayCategory =
+        "危険物の性質・火災予防・消火";
+
+    }
+
+    html += `
+      <tr>
+        <td style="padding: 10px; border-bottom: 1px solid #ddd;">
+          ${displayCategory}
+        </td>
+
+        <td style="padding: 10px; border-bottom: 1px solid #ddd;">
+          ${answered}問
+        </td>
+
+        <td style="padding: 10px; border-bottom: 1px solid #ddd;">
+          ${correct}問
+        </td>
+
+        <td style="padding: 10px; border-bottom: 1px solid #ddd;">
+          ${answered > 0 ? percentage + "%" : "-"}
+        </td>
+      </tr>
+    `;
+
+  });
+
+  html += `
+      </table>
+    </div>
+  `;
+
+  container.innerHTML = html;
+
+}
+
+
+// 苦手分野集中モードの学習履歴を表示
+function renderWeaknessHistory() {
+
+  const historyList =
+    document.getElementById("weakness-history-list");
+
+  // 表示内容を初期化
+  historyList.innerHTML = "";
+
+  // 学習履歴を取得
+  const history = studyData.weaknessSessions || [];
+
+  // 履歴がない場合
+  if (history.length === 0) {
+    historyList.textContent = "まだ学習履歴はありません。";
+    return;
+  }
+
+  // 新しい記録から順に表示
+  const sortedHistory = [...history].reverse();
+
+  // 表示する履歴を決定
+  const displayHistory = showAllWeaknessHistory
+    ? sortedHistory
+    : sortedHistory.slice(0, HISTORY_DISPLAY_LIMIT);
+
+  displayHistory.forEach((record) => {
+
+    const box = document.createElement("div");
+    box.className = "review-box";
+
+    const date = new Date(record.date);
+
+    const dateText = isNaN(date.getTime())
+      ? "日時不明"
+      : date.toLocaleString("ja-JP");
+
+    box.innerHTML = `
+      <p><strong>学習日時：</strong>${dateText}</p>
+      <p><strong>資格：</strong>${record.qualification}</p>
+      <p><strong>分野：</strong>${record.category}</p>
+      <p><strong>正解数：</strong>${record.correct} / ${record.total}問</p>
+      <p><strong>正答率：</strong>${record.percentage}%</p>
+    `;
+
+    // 削除ボタンを作成
+    const deleteButton = document.createElement("button");
+
+    deleteButton.textContent = "この履歴を削除";
+
+    deleteButton.onclick = function() {
+      deleteWeaknessHistory(record);
+    };
+
+    box.appendChild(deleteButton);
+
+    historyList.appendChild(box);
+
+  });
+
+  // 11件以上ある場合は表示切り替えボタンを作成
+  if (sortedHistory.length > HISTORY_DISPLAY_LIMIT) {
+
+    const toggleButton = document.createElement("button");
+
+    toggleButton.className = "main-button";
+
+    toggleButton.textContent = showAllWeaknessHistory
+      ? "最近の10件だけ表示"
+      : "過去の履歴をすべて表示";
+
+    toggleButton.onclick = function() {
+      showAllWeaknessHistory = !showAllWeaknessHistory;
+      renderWeaknessHistory();
+    };
+
+    historyList.appendChild(toggleButton);
+
+  }
+
+}
+
+
+
+// 通常学習の履歴を表示
+function renderStudyHistory() {
+
+  const historyList =
+    document.getElementById("study-history-list");
+
+  // 表示内容を初期化
+  historyList.innerHTML = "";
+
+  // 学習履歴を取得
+  const history = studyData.studySessions || [];
+
+  // 現在選択されている資格を取得
+  const filter = studyHistoryFilter || "all";
+
+  // 資格別に履歴を絞り込む
+  const filteredHistory = filter === "all"
+    ? history
+    : history.filter((record) => record.qualification === filter);
+
+  // 履歴がない場合
+  if (history.length === 0) {
+    historyList.textContent = "まだ学習履歴はありません。";
+    return;
+  }
+
+  // 選択した資格の履歴がない場合
+  if (filteredHistory.length === 0) {
+    historyList.textContent = "この資格の学習履歴はありません。";
+    return;
+  }
+
+  // 新しい記録から順に表示
+  const sortedHistory = [...filteredHistory].reverse();
+
+  // 表示する履歴を決定
+  const displayHistory = showAllStudyHistory
+    ? sortedHistory
+    : sortedHistory.slice(0, HISTORY_DISPLAY_LIMIT);
+
+  displayHistory.forEach((record) => {
+
+    const box = document.createElement("div");
+    box.className = "review-box";
+
+    const date = new Date(record.date);
+
+    const dateText = isNaN(date.getTime())
+      ? "日時不明"
+      : date.toLocaleString("ja-JP");
+
+    box.innerHTML = `
+      <p><strong>学習日時：</strong>${dateText}</p>
+      <p><strong>資格：</strong>${record.qualification}</p>
+      <p><strong>分野：</strong>${record.category}</p>
+      <p><strong>正解数：</strong>${record.correct} / ${record.total}問</p>
+      <p><strong>正答率：</strong>${record.percentage}%</p>
+    `;
+
+    // 削除ボタンを作成
+    const deleteButton = document.createElement("button");
+
+    deleteButton.textContent = "この履歴を削除";
+
+    deleteButton.onclick = function() {
+      deleteStudyHistory(record);
+    };
+
+    box.appendChild(deleteButton);
+
+    historyList.appendChild(box);
+
+  });
+
+  // 11件以上ある場合は表示切り替えボタンを作成
+  if (sortedHistory.length > HISTORY_DISPLAY_LIMIT) {
+
+    const toggleButton = document.createElement("button");
+
+    toggleButton.className = "main-button";
+
+    toggleButton.textContent = showAllStudyHistory
+      ? "最近の10件だけ表示"
+      : "過去の履歴をすべて表示";
+
+    toggleButton.onclick = function() {
+      showAllStudyHistory = !showAllStudyHistory;
+      renderStudyHistory();
+    };
+
+    historyList.appendChild(toggleButton);
+
+  }
+
+}
+
+
+// 学習履歴の正答率グラフを表示
+function renderStudyHistoryChart() {
+
+  const canvas = document.getElementById("study-history-chart");
+
+  if (!canvas) {
+    return;
+  }
+
+  // 学習履歴を取得
+  const history = studyData.studySessions || [];
+
+  // 資格別に絞り込む
+  const filter = studyHistoryFilter || "all";
+
+  const filteredHistory = filter === "all"
+    ? history
+    : history.filter((record) =>
+        record.qualification === filter
+      );
+
+  // 古いグラフがあれば削除
+  if (studyHistoryChart) {
+    studyHistoryChart.destroy();
+    studyHistoryChart = null;
+  }
+
+  // 履歴がない場合
+  if (filteredHistory.length === 0) {
+    return;
+  }
+
+  // 古い記録から順に並べる
+  const sortedHistory = [...filteredHistory].sort(
+    (a, b) => new Date(a.date) - new Date(b.date)
+  );
+
+  // グラフの横軸データ
+  const labels = sortedHistory.map((record, index) => {
+    return `${index + 1}回目`;
+  });
+
+  // グラフの縦軸データ（正答率）
+  const percentages = sortedHistory.map((record) =>
+    record.percentage
+  );
+
+  // グラフを作成
+  studyHistoryChart = new Chart(canvas, {
+    type: "line",
+    data: {
+      labels: labels,
+      datasets: [{
+        label: "正答率（%）",
+        data: percentages,
+        borderColor: "#007bff",
+        backgroundColor: "rgba(0, 123, 255, 0.15)",
+        borderWidth: 2,
+        pointRadius: 4,
+        pointHoverRadius: 6,
+        tension: 0.3,
+        fill: true
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: true,
+      scales: {
+        y: {
+          min: 0,
+          max: 100,
+          ticks: {
+            stepSize: 10
+          },
+          title: {
+            display: true,
+            text: "正答率（%）"
+          }
+        },
+        x: {
+          title: {
+            display: true,
+            text: "学習回数"
+          }
+        }
+      },
+      plugins: {
+        legend: {
+          display: true
+        }
+      }
+    }
+  });
+
+}
+
+// 通常学習の履歴を個別に削除する
+function deleteStudyHistory(record) {
+
+  // 削除する履歴の位置を取得
+  const index = studyData.studySessions.indexOf(record);
+
+  if (index === -1) {
+    return;
+  }
+
+  // 削除前に確認
+  const confirmed = confirm(
+    "この学習履歴を削除しますか？\n\n" +
+    record.qualification + "\n" +
+    record.category + "\n" +
+    "正解数：" + record.correct + " / " +
+    record.total + "問"
+  );
+
+  if (!confirmed) {
+    return;
+  }
+
+  // 履歴から削除
+  studyData.studySessions.splice(index, 1);
+
+  // 学習データを保存
+  saveStudyData();
+
+  // 履歴一覧を更新
+  renderStudyHistory();
+
+  // グラフを更新
+  renderStudyHistoryChart();
+
+}
+
+
+// 苦手分野集中モードの履歴を個別に削除する
+function deleteWeaknessHistory(record) {
+
+  // 削除する履歴の位置を取得
+  const index = studyData.weaknessSessions.indexOf(record);
+
+  if (index === -1) {
+    return;
+  }
+
+  // 削除前に確認
+  const confirmed = confirm(
+    "この学習履歴を削除しますか？\n\n" +
+    record.qualification + "\n" +
+    record.category + "\n" +
+    "正解数：" + record.correct + " / " +
+    record.total + "問"
+  );
+
+  if (!confirmed) {
+    return;
+  }
+
+  // 履歴から削除
+  studyData.weaknessSessions.splice(index, 1);
+
+  // 学習データを保存
+  saveStudyData();
+
+  // 履歴一覧を更新
+  renderWeaknessHistory();
+
+}
+
+// 通常学習の履歴を資格別に切り替える
+function filterStudyHistory(filter) {
+  studyHistoryFilter = filter;
+  showAllStudyHistory = false;
+
+  // ボタンの選択状態を更新
+  const buttons = document.querySelectorAll(
+    "#study-history-filter button"
+  );
+
+  buttons.forEach((button) => {
+    button.classList.remove("active");
+  });
+
+  // 押されたボタンを選択状態にする
+  const selectedButton = [...buttons].find((button) =>
+    button.getAttribute("onclick").includes(`'${filter}'`)
+  );
+
+  if (selectedButton) {
+    selectedButton.classList.add("active");
+  }
+
+  // 履歴を再表示
+  renderStudyHistory();
+
+  // グラフを再表示
+  renderStudyHistoryChart();
+
+}
+
+
+// 苦手分野を判定する
+function getWeakestCategory() {
+
+  // 選択資格に対応する分野を取得
+  const categories = getCategoriesForQualification();
+
+  let weakestCategory = null;
+  let lowestPercentage = 101;
+
+  categories.forEach(category => {
+
+    const key = selectedQualification + "::" + category;
+
+    const stats = studyData.categoryStats[key];
+
+    // 5問以上回答した分野だけを判定対象にする
+    if (!stats || stats.answered < 5) {
+      return;
+    }
+
+    const percentage = Math.round(
+      (stats.correct / stats.answered) * 100
+    );
+
+    if (percentage < lowestPercentage) {
+
+      lowestPercentage = percentage;
+      weakestCategory = category;
+
+    }
+
+  });
+
+  return weakestCategory;
+
+}
+
+// 復習対象の問題一覧を表示する
+function renderWrongQuestionList() {
+
+  const listElement =
+    document.getElementById("wrong-question-list");
+
+  // 一覧を初期化
+  listElement.innerHTML = "";
+
+  // 復習対象がなければ何も表示しない
+  if (wrongQuestions.length === 0) {
+    return;
+  }
+
+  // 見出しを作成
+  const heading = document.createElement("h3");
+
+  heading.textContent =
+    "復習対象の問題（" + wrongQuestions.length + "問）";
+
+  listElement.appendChild(heading);
+
+  // 復習対象の問題を1問ずつ表示
+  wrongQuestions.forEach((q, index) => {
+
+    const item = document.createElement("div");
+
+    item.style.border = "1px solid #ccc";
+    item.style.padding = "10px";
+    item.style.marginBottom = "10px";
+    item.style.borderRadius = "5px";
+
+    // 問題文
+    const questionText = document.createElement("p");
+
+    questionText.textContent = q.question;
+
+    item.appendChild(questionText);
+
+    // 間違えた回数
+    const countText = document.createElement("p");
+
+    countText.textContent =
+      "間違えた回数：" + (q.wrongCount || 1) + "回";
+
+    item.appendChild(countText);
+
+    // 削除ボタン
+    const deleteButton = document.createElement("button");
+
+    deleteButton.textContent = "復習対象から削除";
+
+    deleteButton.onclick = function() {
+      deleteWrongQuestion(index);
+    };
+
+    item.appendChild(deleteButton);
+
+    listElement.appendChild(item);
+
+  });
+
+}
+
+// 復習対象の問題を個別に削除する
+function deleteWrongQuestion(index) {
+
+  const q = wrongQuestions[index];
+
+  if (!q) {
+    return;
+  }
+
+  // 削除前に確認する
+  const confirmed = confirm(
+    "この問題を復習対象から削除しますか？\n\n" +
+    q.question
+  );
+
+  if (!confirmed) {
+    return;
+  }
+
+  // 復習対象から削除
+  wrongQuestions.splice(index, 1);
+
+  // 学習データを保存
+  saveStudyData();
+
+  // 一覧を更新
+  renderWrongQuestionList();
+
+  // 復習対象の問題数を更新
+  const wrongCountElement =
+    document.getElementById("wrong-count");
+
+  if (isReviewMode) {
+
+    wrongCountElement.textContent =
+      "今回の復習問題：" + quizQuestions.length + "問\n" +
+      (wrongQuestions.length > 0
+        ? "まだ復習が必要な問題：" + wrongQuestions.length + "問"
+        : "復習対象の問題はありません。");
+
+  } else if (!isWeaknessMode) {
+
+    wrongCountElement.textContent =
+      "間違えた問題：" + wrongQuestions.length + "問";
+
+  }
+
+  // 復習対象がなくなった場合は復習ボタンを隠す
+  if (wrongQuestions.length === 0) {
+
+    document.getElementById("review-button")
+      .classList.add("hidden");
+
+  }
+
+}
+
+// 結果表示
+
+function showResult() {
+
+  renderWrongQuestionList();
+
+  document.getElementById("quiz-screen")
+    .classList.add("hidden");
+
+  document.getElementById("result-screen")
+    .classList.remove("hidden");
+
+  document.getElementById("score").textContent =
+    correctCount + " / " + quizQuestions.length;
+
+    // 通常学習の終了時だけ学習回数を記録
+if (!isReviewMode && !isWeaknessMode) {
+  recordSession();
+}
+
+  const rate =
+    Math.round((correctCount / quizQuestions.length) * 100);
+
+      // 通常学習の履歴を保存
+  if (!isReviewMode && !isWeaknessMode) {
+
+    const studyRecord = {
+      qualification: selectedQualification,
+      category: selectedCategory,
+      total: quizQuestions.length,
+      correct: correctCount,
+      percentage: rate,
+      date: new Date().toISOString(),
+      mode: "通常学習"
+    };
+
+    // 学習履歴に追加
+    studyData.studySessions.push(studyRecord);
+
+    // 保存
+    saveStudyData();
+
+  }
+
+  // 苦手分野集中モードの成績を保存
+  if (isWeaknessMode) {
+
+    const weaknessRecord = {
+      qualification: selectedQualification,
+      category: weaknessCategory,
+      total: quizQuestions.length,
+      correct: correctCount,
+      percentage: rate,
+      date: new Date().toISOString()
+    };
+
+    // 学習履歴に追加
+    studyData.weaknessSessions.push(weaknessRecord);
+
+    // 保存
+    saveStudyData();
+
+  }
+
+  document.getElementById("percentage").textContent =
+    "正答率：" + rate + "%";
+
+      // 苦手分野集中モードの成績を表示
+  const weaknessResult =
+    document.getElementById("weakness-result");
+
+  // いったん非表示にする
+  weaknessResult.classList.add("hidden");
+
+  // 苦手分野集中モードの場合
+  if (isWeaknessMode) {
+
+    // 集中した分野
+    document.getElementById("weakness-category").textContent =
+      weaknessCategory;
+
+    // 今回の出題数
+    document.getElementById("weakness-total").textContent =
+      quizQuestions.length + "問";
+
+    // 今回の正解数
+    document.getElementById("weakness-correct").textContent =
+      correctCount + "問";
+
+    // 今回の正答率
+    document.getElementById("weakness-percentage").textContent =
+      rate + "%";
+
+    // 成績表示を表示する
+    weaknessResult.classList.remove("hidden");
+
+  }
+
+    // 累計学習記録を画面に表示
+document.getElementById("study-sessions").textContent =
+  studyData.sessions + "回";
+
+document.getElementById("total-answered").textContent =
+  studyData.totalAnswered + "問";
+
+document.getElementById("total-correct").textContent =
+  studyData.totalCorrect + "問";
+
+document.getElementById("total-percentage").textContent =
+  getTotalPercentage() + "%";
+
+  // 分野別成績を表示
+renderCategoryStats();
+
+// 通常学習の履歴を表示
+renderStudyHistory();
+
+// 学習成績の推移グラフを表示
+renderStudyHistoryChart();
+
+// 苦手分野集中モードの履歴を表示
+renderWeaknessHistory();
+
+  const wrongCountElement =
+    document.getElementById("wrong-count");
+    wrongCountElement.style.whiteSpace = "pre-line";
+
+  const reviewButton =
+    document.getElementById("review-button");
+
+  const restartButton =
+    document.getElementById("restart-button");
+
+  const resultTitle =
+    document.getElementById("result-title");
+
+
+  // 復習モードの結果
+if (isReviewMode) {
+
+  resultTitle.textContent = "復習終了！";
+
+  // 今回の復習問題数と残っている問題数を表示
+  if (wrongQuestions.length > 0) {
+
+    wrongCountElement.textContent =
+      "今回の復習問題：" + quizQuestions.length + "問\n" +
+      "まだ復習が必要な問題：" + wrongQuestions.length + "問";
+
+    // 残っている問題があれば続けて復習できるようにする
+    reviewButton.textContent = "残りの問題を続けて復習する";
+    reviewButton.classList.remove("hidden");
+
+  } else {
+
+    wrongCountElement.textContent =
+      "今回の復習問題：" + quizQuestions.length + "問\n" +
+      "すべての復習問題をクリアしました！";
+
+    // 復習する問題がなければボタンを隠す
+    reviewButton.classList.add("hidden");
+
+  }
+
+  // 通常の再挑戦ボタンを隠す
+  restartButton.classList.add("hidden");
+
+  return;
+
+}
+
+
+  // 通常モード・苦手分野集中モードの結果
+
+if (isWeaknessMode) {
+
+  resultTitle.textContent =
+    "苦手分野集中モード終了！";
+
+  wrongCountElement.textContent =
+    "集中した分野：" + weaknessCategory;
+
+} else {
+
+  resultTitle.textContent = "テスト終了！";
+
+  wrongCountElement.textContent =
+    "間違えた問題：" + wrongQuestions.length + "問";
+
+}
+
+  // 復習ボタンの表示文字を通常の状態に戻す
+  reviewButton.textContent = "間違えた問題を復習する";
+
+  // 間違えた問題があれば復習ボタンを表示
+  if (wrongQuestions.length > 0) {
+
+    reviewButton.classList.remove("hidden");
+
+  } else {
+
+    reviewButton.classList.add("hidden");
+
+  }
+
+  // 通常モードでは再挑戦ボタンを表示
+  restartButton.classList.remove("hidden");
+
+}
+
+
+// 再挑戦
+function restartQuiz() {
+
+  // 苦手分野集中モードの場合
+  if (isWeaknessMode) {
+    startWeaknessQuiz(weaknessCategory);
+    return;
+  }
+
+  // 通常モードの場合
+  startQuiz(lastQuestionCount);
+
+}
+
+
+// 最初の画面に戻る
+
+function goHome() {
+
+  isReviewMode = false;
+
+  document.getElementById("quiz-screen")
+    .classList.add("hidden");
+
+  document.getElementById("result-screen")
+    .classList.add("hidden");
+
+  document.getElementById("start-screen")
+    .classList.remove("hidden");
+
+}
+
+
+// 初期画面
+
+</script>
+
+</body>
+</html>
